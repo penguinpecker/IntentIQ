@@ -1,0 +1,4 @@
+Model: sentence-transformers/all-MiniLM-L6-v2, Apache License 2.0
+ONNX conversion and vocabulary: https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9
+model_quantized.onnx is distributed as minilm.onnx. See LICENSE.txt.
+Runtime: Microsoft ONNX Runtime Web 1.22.0, MIT License. See ONNX-LICENSE.txt.

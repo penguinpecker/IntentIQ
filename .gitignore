@@ -1,0 +1,24 @@
+node_modules
+dist
+tests/thumbs
+tests/*.png
+.DS_Store
+*.log
+
+models/
+*.gguf
+*.zip
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+demo/work/
+demo/output/
+
+# Local production materials and working notes
+/demo/
+/docs/*.txt
