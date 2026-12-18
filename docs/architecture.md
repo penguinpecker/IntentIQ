@@ -31,7 +31,7 @@ flowchart TD
 
 **API contract.** `GET /api/health` returns the service and delivery mode. Same-origin `POST /api/review` accepts JSON with action `check` or `approve`, the summary, channel and character count. The 2 KiB limit bounds input. Status 200 includes the decision and request receipt. Status 409 indicates an ineligible action. The Worker keeps no application database. Its receipt records a successful check against client-provided facts. It cannot verify real-world consent or prevent replay across devices.
 
-## Estimating review time
+## Time-Saved Report
 
 The task is preparing one eligible, abandoned cart for a founder's decision. These are **planning estimates**, including human review. We have tested the workflow with automation and have not measured a cohort of founders.
 
@@ -47,19 +47,24 @@ Estimated saving is **2 minutes per cart**, or **40 minutes across 20 carts**. T
 
 To measure this yourself, time the manual task on equivalent fictional carts. Alternate manual and assisted runs and count factual or consent mistakes. Open **Demo guide** to enter your measured manual baseline and compare it with recorded review durations. The timer runs from opening a review to a successful approval, including inference and server wait time. Reopening a review counts only the final visit. Dismissals are excluded. Scripted test timings do not establish human productivity.
 
-## Human judgment
+## Human Judgment
+
+The [video walkthrough](https://www.youtube.com/watch?v=bnlf5RpVb38&t=76s) shows the founder comparing alternatives, editing a message and approving a preview between 1:16 and 1:33.
 
 The agent proposes a likely explanation, a channel and text. The founder can inspect competing evidence, switch to an allowed channel, choose a neutral message, rewrite the draft or decline outreach. For example, a shopper looking up dimensions may simply be checking a familiar size. A single visit does not establish confusion or price sensitivity. The founder decides whether any contact is appropriate. The demo has no automatic send or discount action.
 
-## AI disclosure
+## AI Disclosure Statement
+
+One hosted review with one draft and one approval uses **one local inference batch, two rule checks and zero paid AI calls**. Visitors can run the [public demo](https://intentiq-recovery.penguinpecker1.workers.dev/) without an account, payment or API key.
 
 | Model or tool | Role and access | Usage per run |
 | --- | --- | --- |
-| [MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) with ONNX Runtime Web | Hosted demo. Quantized open weights under Apache 2.0, executed in the browser with WebAssembly. No paid inference API, subscription or credits. | One batch per **Draft with AI** click. Three or four short sequences capped at 96 tokens each. Zero generative calls. |
-| [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF) with llama.cpp | Optional localhost path. Open-weight Q4_K_M model generates a proposed explanation and copy locally. | One invocation per draft, roughly 250–400 input tokens and at most 200 output tokens. |
+| [Sentence Transformers all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) with Microsoft ONNX Runtime Web | Hosted demo. Xenova’s quantized ONNX version from Hugging Face runs in the browser with WebAssembly. The model uses open weights under Apache 2.0. No paid inference API, subscription or credits. | One batch per **Draft with AI** click. Three or four short sequences capped at 96 tokens each. Zero generative calls. |
+| [Alibaba Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF) with llama.cpp | Optional localhost path. Open-weight Q4_K_M model generates a proposed explanation and copy locally. | Zero calls in the hosted demo. One invocation per local draft, roughly 250–400 input tokens and at most 200 output tokens. |
 | Cloudflare Workers and static assets | Host the UI, model files and deterministic review API. No Workers AI binding. | One rule check per requested draft and one per approval. Zero inference calls. |
-| OpenAI Codex | Assisted with planning, code, test automation, demo script and documentation during development. | Development only. Zero calls from the product. |
-| PenguinFace, Qwen3-TTS, wav2vec2, local presenter motion models and Whisper | Produced and checked the narrated demonstration locally using an enrolled presenter. Captured browser actions are edited to narration timing. | Video production only. Zero calls from the product. |
+| OpenAI Codex | Paid development access for planning, implementation, testing, documentation and video scripting. | Zero calls from the product. Running IntentIQ requires no Codex access. |
+| PenguinFace and Alibaba Qwen3-TTS | Local video production with an enrolled presenter and open-weight speech synthesis. | Zero calls from the product. |
+| Meta wav2vec 2.0 and HuBERT, OpenAI Whisper, local motion models and Google MediaPipe | Local speech alignment, presenter animation, transcription and timing checks. Browser captures were edited to the narration. | Zero calls from the product. |
 
 The hosted model retrieves from a finite library. It does not write free-form text. The editable starter template is available before inference. A model error leaves the starter template available and reports the failure. The local Qwen path has output checks, but human verification remains necessary. Repeated clicks each run inference again.
 

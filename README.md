@@ -2,7 +2,7 @@
 
 IntentIQ helps online clothing stores decide which abandoned carts deserve a follow-up. It shows what a shopper did, suggests a message and checks which channels the shopper allowed. The store owner can edit the draft, choose a different approach or skip outreach.
 
-[Open the dashboard](https://intentiq-recovery.penguinpecker1.workers.dev/) · [Try the storefront](https://intentiq-recovery.penguinpecker1.workers.dev/#store) · [Architecture and AI disclosure](docs/architecture.md)
+[Open the dashboard](https://intentiq-recovery.penguinpecker1.workers.dev/) · [Try the storefront](https://intentiq-recovery.penguinpecker1.workers.dev/#store) · [Watch the 1:59 demo](https://www.youtube.com/watch?v=bnlf5RpVb38) · [Architecture and AI disclosure](docs/architecture.md)
 
 ![Recovery dashboard showing attributed revenue, abandonment signals and carts waiting for review](docs/images/dashboard.png)
 
@@ -75,7 +75,9 @@ The Worker checks client-supplied data. Connecting a real store would require au
 
 ## Documentation
 
-- [Architecture diagram, decision rules and AI disclosure](docs/architecture.md)
+- [Architecture diagram and decision rules](docs/architecture.md)
+- [AI Disclosure Statement](docs/architecture.md#ai-disclosure-statement) · [Time-Saved Report](docs/architecture.md#time-saved-report)
+- [Human Judgment](docs/architecture.md#human-judgment) · [Responsible AI](docs/architecture.md#responsible-ai)
 - [Model attribution and licenses](public/model/NOTICE.txt)
 - [Catalog photography](docs/catalog.md)
 - [End-to-end test results](docs/frontend-test.md)
